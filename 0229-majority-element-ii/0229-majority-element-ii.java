@@ -1,23 +1,53 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
         int n = nums.length;
-        HashMap<Integer, Integer> map = new HashMap<>();
+
         List<Integer> list = new ArrayList<>();
-        int count = 0;
+        int count1 = 0;
+        int count2 = 0;
+        int el1 = Integer.MIN_VALUE;
+        int el2 = Integer.MIN_VALUE;
 
         for (int i = 0; i < n; i++) {
-            if (map.containsKey(nums[i])) {
-                map.put(nums[i], map.get(nums[i]) + 1);
-            } else {
-                map.put(nums[i], 1);
+            if (count1 == 0 && el2 != nums[i]) {
+                count1 = 1;
+                el1 = nums[i];
+            }
+
+            else if (count2 == 0 && el1 != nums[i]) {
+                count2 = 1;
+                el2 = nums[i];
+
+            }
+
+            else if (el1 == nums[i])
+                count1++;
+            else if (el2 == nums[i])
+                count2++;
+
+            else {
+                count1--;
+                count2--;
             }
 
         }
 
-        for (int key : map.keySet()) {
-            if (map.get(key) > n / 3) {
-                list.add(key);
-            }
+        count1 = 0;
+        count2 = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (el1 == nums[i])
+                count1++;
+            if (el2 == nums[i])
+                count2++;
+
+        }
+
+        if (count1 > n / 3) {
+            list.add(el1);
+        }
+        if (count2 > n / 3) {
+            list.add(el2);
         }
 
         return list;
