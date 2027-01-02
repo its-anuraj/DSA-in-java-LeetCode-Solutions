@@ -1,44 +1,30 @@
 class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
         int n = nums.length;
-        List<List<Integer>> ans = new ArrayList<>();
-        Arrays.sort(nums);
+        Set<List<Integer>> set = new HashSet<>();
 
         for (int i = 0; i < n; i++) {
-            if (i > 0 && nums[i] == nums[i - 1])
-                continue;
+
             for (int j = i + 1; j < n; j++) {
-                if (j > i + 1 && nums[j] == nums[j - 1])
-                    continue;
-                int k = j + 1;
-                int l = n - 1;
+                Set<Long> hashSet = new HashSet<>();
+                for (int k = j + 1; k < n; k++) {
+                    long sum = (long) nums[i] + nums[j] + nums[k];
+                    long fourth = target - sum;
 
-                while (k < l) {
-                    long sum = (long) nums[i] + nums[j] + nums[k] + nums[l];
-
-                    if (sum < target) {
-                        k++;
-                    } else if (sum > target) {
-                        l--;
-                    } else {
-                        List<Integer> temp = Arrays.asList(nums[i], nums[j], nums[k], nums[l]);
-
-                        ans.add(temp);
-
-                        k++;
-                        l--;
-
-                        while (k < l && nums[k] == nums[k - 1])
-                            k++;
-                        while (k < l && nums[l] == nums[l + 1])
-                            l--;
+                    if (hashSet.contains(fourth)) {
+                        List<Integer> temp = Arrays.asList(nums[i], nums[j], nums[k], (int) fourth);
+                        Collections.sort(temp);
+                        set.add(temp);
                     }
+                    hashSet.add((long) nums[k]);
 
                 }
 
             }
+
         }
 
+        List<List<Integer>> ans = new ArrayList<>(set);
         return ans;
     }
 }
